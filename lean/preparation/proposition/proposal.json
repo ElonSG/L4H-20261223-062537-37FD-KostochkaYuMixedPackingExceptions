@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "two $ n $-vertex graphs",
+      "id": "order",
+      "lean_fragment": "[Fintype V] [Nonempty V] (G H : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Theta(G_1)",
+      "id": "theta",
+      "lean_fragment": "G.lineGraph.maxDegree + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Theta(G_1) \\Delta(G_2) \\leq n",
+      "id": "bound",
+      "lean_fragment": "gardenThetaKY G * H.maxDegree ≤ Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G_1 $ and $ G_2 $ pack",
+      "id": "packing",
+      "lean_fragment": "∃ f : V ≃ V, ∀ u v : V, G.Adj u v → ¬ H.Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a perfect matching",
+      "id": "matching",
+      "lean_fragment": "∀ u : V, ∃! v : V, G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G_1 $ is a perfect matching",
+      "id": "first",
+      "lean_fragment": "gardenMatchingKY G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ K_{n/2,n/2} $ with $ n/2 $ odd",
+      "id": "balanced",
+      "lean_fragment": "2 * A.card = Fintype.card V ∧ A.card % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G_2 $ is either $ K_{n/2,n/2} $ with $ n/2 $ odd or contains $ K_{n/2 + 1} $",
+      "id": "first-alternatives",
+      "lean_fragment": "gardenCutKY H A) ∨ gardenLargeCliqueKY H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G_2 $ is a perfect matching",
+      "id": "second",
+      "lean_fragment": "gardenMatchingKY H ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ K_{r,n-r} $ with $ r $ odd",
+      "id": "odd",
+      "lean_fragment": "A.card < Fintype.card V ∧ A.card % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ G_1 $ is $ K_{r,n-r} $ with $ r $ odd or contains $ K_{n/2 + 1} $",
+      "id": "second-alternatives",
+      "lean_fragment": "gardenCutKY G A) ∨ gardenLargeCliqueKY G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains $ K_{n/2 + 1} $",
+      "id": "clique",
+      "lean_fragment": "∃ S : Finset V, G.IsNClique (Fintype.card V / 2 + 1) S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7f1bd50128d82c0bf7945724e9f979ea4cd55827",
+  "reading": {
+    "en": {
+      "contribution": "The theorem identifies when a perfect matching can obstruct packing at the boundary. The two exceptional bipartite graphs obey different size conditions.",
+      "credit": "Alexandr Kostochka and Gexin Yu proved this result as Theorem 4 in their 2007 Graphs and Combinatorics article. Section 2 contains their proof.",
+      "motivation": "How far can a bound on the sum of degrees across one edge replace a maximum degree bound?",
+      "statement": "Let $G_1,G_2$ be graphs of order $n$ with $\\Theta(G_1)\\Delta(G_2)\\le n$. There is a vertex bijection sending each edge of $G_1$ to a nonedge of $G_2$, unless one of the following holds. First, $G_1$ is a perfect matching and $G_2$ either is $K_{n/2,n/2}$ with $n/2$ odd or contains $K_{n/2+1}$. Second, $G_2$ is a perfect matching and $G_1$ either is $K_{r,n-r}$ for odd $r$ or contains $K_{n/2+1}$.",
+      "title": "Kostochka and Yu’s packing theorem with two families of exceptions"
+    },
+    "zh": {
+      "contribution": "该定理列出等号处涉及完美匹配的两类例外，两种完全二分图的部大小限制不同。",
+      "credit": "Alexandr Kostochka 与 Gexin Yu 在 2007 年发表于 Graphs and Combinatorics 的论文中给出定理 4，证明见第 2 节。",
+      "motivation": "若用一条边两端的度数之和代替最大度，打包条件和例外会如何变化？",
+      "statement": "设 $G_1,G_2$ 是满足 $\\Theta(G_1)\\Delta(G_2)\\le n$ 的两个 $n$ 阶图。除下列两种情形外，存在顶点双射把 $G_1$ 的每条边映成 $G_2$ 的非边。第一种，$G_1$ 是完美匹配，且 $G_2$ 是 $n/2$ 为奇数的 $K_{n/2,n/2}$ 或含有 $K_{n/2+1}$。第二种，$G_2$ 是完美匹配，且 $G_1$ 是 $r$ 为奇数的 $K_{r,n-r}$ 或含有 $K_{n/2+1}$。",
+      "title": "Kostochka 与 Yu 的图打包定理及两类例外"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-062537-37FD-KostochkaYuMixedPackingExceptions",
+  "review_scope": {
+    "boundary_cases": "A perfect matching forces even order. Only the first bipartite exception requires equal parts. An odd part size is positive, and its complement is nonempty.",
+    "correspondence": {
+      "conclusion": "The conclusion is a disjunction of a packing and the two listed matching cases. A complete bipartite graph is specified by adjacency exactly across a cut. Clique containment asks only for the indicated number of vertices.",
+      "correspondence": "Identify each vertex set with the same finite type using a labeling. A bijection between the original sets then becomes a permutation. Decidable adjacency is available on finite graphs. The order is the cardinality of the shared type.",
+      "definitions": "Both graphs are finite, simple and undirected with the same positive order $n$. The maximum degree $\\Delta$ of an edgeless graph is zero. The line graph $L(G)$ has the edges of $G$ as vertices, with distinct edges adjacent exactly when they meet. Put $\\Theta(G)=\\Delta(L(G))+2$. When $G$ has an edge this equals the largest sum of degrees at the ends of an edge.",
+      "hypotheses": "The Ore degree of the first graph times the maximum degree of the second is at most the order.",
+      "reviewer": "site-review-drgMfncohZQUPGdSGlAFP-YSvxdZDy6Acftr7ineX5k",
+      "scope": "A perfect matching forces even order. Only the first bipartite exception requires equal parts. An odd part size is positive, and its complement is nonempty.",
+      "source_statement": "Let $G_1,G_2$ be graphs of order $n$ with $\\Theta(G_1)\\Delta(G_2)\\le n$. There is a vertex bijection sending each edge of $G_1$ to a nonedge of $G_2$, unless one of the following holds. First, $G_1$ is a perfect matching and $G_2$ either is $K_{n/2,n/2}$ with $n/2$ odd or contains $K_{n/2+1}$. Second, $G_2$ is a perfect matching and $G_1$ either is $K_{r,n-r}$ for odd $r$ or contains $K_{n/2+1}$."
+    },
+    "dependencies": "Finite simple graphs, finite sets, adjacency and vertex permutations. The Ore degree uses the line graph. Clique size in an exception is checked by cardinality.",
+    "domains": "Pairs of finite simple undirected graphs of the same positive order.",
+    "nonvacuity": "Two perfect matchings on six vertices have product two under the mixed condition.",
+    "preparer": "site-publication-7f1bd50128d82c0bf7945724e9f979ea4cd55827",
+    "reviewer": "site-review-drgMfncohZQUPGdSGlAFP-YSvxdZDy6Acftr7ineX5k",
+    "source_sha256": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8",
+    "target_digest": "39b73a6cb92ef418e6d9b37cb8d8bccb38120e23036f8e88eab7281c8a2b8b7a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. V. Kostochka",
+      "G. Yu"
+    ],
+    "locator": "Open Problem Garden 48232, Paragraph citing [KY1], packing theorem and exceptions",
+    "path": "README.md",
+    "prior_credit": "Alexandr Kostochka and Gexin Yu proved this result as Theorem 4 in their 2007 Graphs and Combinatorics article. Section 2 contains their proof.",
+    "revision": "7f1bd50128d82c0bf7945724e9f979ea4cd55827",
+    "sha256": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8"
+  },
+  "source_digest": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8",
+  "sources": {
+    "README.md": {
+      "sha256": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Combinatorics.SimpleGraph.LineGraph\n\nnoncomputable def gardenThetaKY {V : Type} [Fintype V] (G : SimpleGraph V) : ℕ := by\n  classical\n  exact G.lineGraph.maxDegree + 2\n\ndef gardenMatchingKY {V : Type} (G : SimpleGraph V) : Prop :=\n  ∀ u : V, ∃! v : V, G.Adj u v\n\ndef gardenCutKY {V : Type} (G : SimpleGraph V) (A : Finset V) : Prop :=\n  ∀ u v : V, G.Adj u v ↔ ((u ∈ A ∧ v ∉ A) ∨ (v ∈ A ∧ u ∉ A))\n\ndef gardenLargeCliqueKY {V : Type} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∃ S : Finset V, G.IsNClique (Fintype.card V / 2 + 1) S\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (G H : SimpleGraph V) [DecidableRel H.Adj],\n    gardenThetaKY G * H.maxDegree ≤ Fintype.card V →\n      (∃ f : V ≃ V, ∀ u v : V, G.Adj u v → ¬ H.Adj (f u) (f v)) ∨\n      (gardenMatchingKY G ∧\n        ((∃ A : Finset V, 2 * A.card = Fintype.card V ∧ A.card % 2 = 1 ∧\n            gardenCutKY H A) ∨ gardenLargeCliqueKY H)) ∨\n      (gardenMatchingKY H ∧\n        ((∃ A : Finset V, A.card < Fintype.card V ∧ A.card % 2 = 1 ∧\n            gardenCutKY G A) ∨ gardenLargeCliqueKY G))\n",
+    "state": "preparing",
+    "target_digest": "39b73a6cb92ef418e6d9b37cb8d8bccb38120e23036f8e88eab7281c8a2b8b7a"
+  },
+  "target_id": "proposition"
+}
