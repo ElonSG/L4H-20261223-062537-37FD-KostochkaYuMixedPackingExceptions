@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "39b73a6cb92ef418e6d9b37cb8d8bccb38120e23036f8e88eab7281c8a2b8b7a",
-      "source": {
-        "revision": "7f1bd50128d82c0bf7945724e9f979ea4cd55827",
-        "path": "README.md",
-        "sha256": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8",
-        "authors": [
-          "A. V. Kostochka",
-          "G. Yu"
-        ],
-        "locator": "Open Problem Garden 48232, Paragraph citing [KY1], packing theorem and exceptions",
-        "prior_credit": "Alexandr Kostochka and Gexin Yu proved this result as Theorem 4 in their 2007 Graphs and Combinatorics article. Section 2 contains their proof."
-      },
       "reading": {
         "en": {
           "statement": "Let $G_1,G_2$ be graphs of order $n$ with $\\Theta(G_1)\\Delta(G_2)\\le n$. There is a vertex bijection sending each edge of $G_1$ to a nonedge of $G_2$, unless one of the following holds. First, $G_1$ is a perfect matching and $G_2$ either is $K_{n/2,n/2}$ with $n/2$ odd or contains $K_{n/2+1}$. Second, $G_2$ is a perfect matching and $G_1$ either is $K_{r,n-r}$ for odd $r$ or contains $K_{n/2+1}$.",
@@ -36,7 +23,44 @@
           "title": "Kostochka 与 Yu 的图打包定理及两类例外",
           "value": "该定理列出等号处涉及完美匹配的两类例外，两种完全二分图的部大小限制不同。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A perfect matching forces even order. Only the first bipartite exception requires equal parts. An odd part size is positive, and its complement is nonempty.",
+        "correspondence": {
+          "conclusion": "The conclusion is a disjunction of a packing and the two listed matching cases. A complete bipartite graph is specified by adjacency exactly across a cut. Clique containment asks only for the indicated number of vertices.",
+          "correspondence": "Identify each vertex set with the same finite type using a labeling. A bijection between the original sets then becomes a permutation. Decidable adjacency is available on finite graphs. The order is the cardinality of the shared type.",
+          "definitions": "Both graphs are finite, simple and undirected with the same positive order $n$. The maximum degree $\\Delta$ of an edgeless graph is zero. The line graph $L(G)$ has the edges of $G$ as vertices, with distinct edges adjacent exactly when they meet. Put $\\Theta(G)=\\Delta(L(G))+2$. When $G$ has an edge this equals the largest sum of degrees at the ends of an edge.",
+          "hypotheses": "The Ore degree of the first graph times the maximum degree of the second is at most the order.",
+          "reviewer": "site-review-drgMfncohZQUPGdSGlAFP-YSvxdZDy6Acftr7ineX5k",
+          "scope": "A perfect matching forces even order. Only the first bipartite exception requires equal parts. An odd part size is positive, and its complement is nonempty.",
+          "source_statement": "Let $G_1,G_2$ be graphs of order $n$ with $\\Theta(G_1)\\Delta(G_2)\\le n$. There is a vertex bijection sending each edge of $G_1$ to a nonedge of $G_2$, unless one of the following holds. First, $G_1$ is a perfect matching and $G_2$ either is $K_{n/2,n/2}$ with $n/2$ odd or contains $K_{n/2+1}$. Second, $G_2$ is a perfect matching and $G_1$ either is $K_{r,n-r}$ for odd $r$ or contains $K_{n/2+1}$."
+        },
+        "dependencies": "Finite simple graphs, finite sets, adjacency and vertex permutations. The Ore degree uses the line graph. Clique size in an exception is checked by cardinality.",
+        "domains": "Pairs of finite simple undirected graphs of the same positive order.",
+        "evidence": {
+          "audit_sha256": "294a7304cc5106a1261c90e482052c7d31db92f55104d4d91bdcd9901efa8f0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dec348b32a5d53c30fba432146449baf58d9f1bc13d083b646d780119db5e5b9"
+        },
+        "nonvacuity": "Two perfect matchings on six vertices have product two under the mixed condition.",
+        "preparer": "site-publication-7f1bd50128d82c0bf7945724e9f979ea4cd55827",
+        "reviewer": "site-review-drgMfncohZQUPGdSGlAFP-YSvxdZDy6Acftr7ineX5k",
+        "source_sha256": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8",
+        "target_digest": "39b73a6cb92ef418e6d9b37cb8d8bccb38120e23036f8e88eab7281c8a2b8b7a"
+      },
+      "source": {
+        "authors": [
+          "A. V. Kostochka",
+          "G. Yu"
+        ],
+        "locator": "Open Problem Garden 48232, Paragraph citing [KY1], packing theorem and exceptions",
+        "path": "README.md",
+        "prior_credit": "Alexandr Kostochka and Gexin Yu proved this result as Theorem 4 in their 2007 Graphs and Combinatorics article. Section 2 contains their proof.",
+        "revision": "7f1bd50128d82c0bf7945724e9f979ea4cd55827",
+        "sha256": "a4400cb18e5ff3f611f7ecd5dcc8b999c70bb891968a7b82df01291a13de5fd8"
+      },
+      "state": "ready",
+      "target_digest": "39b73a6cb92ef418e6d9b37cb8d8bccb38120e23036f8e88eab7281c8a2b8b7a"
     }
   }
 }
